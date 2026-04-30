@@ -1,0 +1,9 @@
+CREATE TABLE service_records (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
+  maintenance_type_id INTEGER NOT NULL REFERENCES maintenance_types(id),
+  service_date INTEGER NOT NULL,
+  km_at_service INTEGER NOT NULL,
+  cost REAL,
+  notes TEXT
+) AS ServiceRecordRow;

@@ -1,0 +1,8 @@
+CREATE TABLE interval_overrides (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
+  maintenance_type_id INTEGER NOT NULL REFERENCES maintenance_types(id),
+  interval_km INTEGER NOT NULL,
+  interval_months INTEGER NOT NULL,
+  UNIQUE(vehicle_id, maintenance_type_id)
+) AS IntervalOverrideRow;

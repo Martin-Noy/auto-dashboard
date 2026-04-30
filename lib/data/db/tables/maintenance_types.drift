@@ -1,0 +1,7 @@
+CREATE TABLE maintenance_types (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL UNIQUE,
+  name_es TEXT NOT NULL,
+  default_interval_km INTEGER NOT NULL,
+  default_interval_months INTEGER NOT NULL
+) AS MaintenanceTypeRow;

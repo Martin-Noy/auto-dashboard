@@ -1,0 +1,276 @@
+{
+  "version": "2026-04-30",
+  "default": {
+    "oil_change_km": 10000,
+    "oil_change_months": 12,
+    "filter_air_km": 20000,
+    "filter_fuel_km": 40000,
+    "spark_plugs_km": 40000,
+    "timing_belt_km": 60000,
+    "brake_fluid_months": 24,
+    "coolant_km": 60000
+  },
+  "models": [
+    {
+      "make": "Toyota",
+      "model": "Hilux",
+      "fuel": ["diesel"],
+      "year_from": 2016,
+      "intervals": {
+        "make": "Toyota",
+        "model": "Hilux",
+        "oil_change_km": 10000,
+        "oil_change_months": 12,
+        "filter_air_km": 20000,
+        "filter_fuel_km": 40000,
+        "spark_plugs_km": 40000,
+        "timing_belt_km": 0,
+        "filters_km": 20000
+      }
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "fuel": ["nafta", "hibrido"],
+      "year_from": 2014,
+      "intervals": {
+        "make": "Toyota",
+        "model": "Corolla",
+        "oil_change_km": 10000,
+        "oil_change_months": 12,
+        "filter_air_km": 20000,
+        "filter_fuel_km": 40000,
+        "spark_plugs_km": 40000,
+        "timing_belt_km": 90000,
+        "filters_km": 20000
+      }
+    },
+    {
+      "make": "Toyota",
+      "model": "Yaris",
+      "fuel": ["nafta"],
+      "year_from": 2018,
+      "intervals": {
+        "make": "Toyota",
+        "model": "Yaris",
+        "oil_change_km": 10000,
+        "oil_change_months": 12,
+        "filter_air_km": 20000,
+        "filter_fuel_km": 40000,
+        "spark_plugs_km": 40000,
+        "timing_belt_km": 90000,
+        "filters_km": 20000
+      }
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Gol",
+      "fuel": ["nafta", "gnc"],
+      "year_from": 2013,
+      "intervals": {
+        "make": "Volkswagen",
+        "model": "Gol",
+        "oil_change_km": 15000,
+        "oil_change_months": 12,
+        "filter_air_km": 30000,
+        "filter_fuel_km": 60000,
+        "spark_plugs_km": 30000,
+        "timing_belt_km": 60000,
+        "filters_km": 30000
+      }
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Polo",
+      "fuel": ["nafta"],
+      "year_from": 2018,
+      "intervals": {
+        "make": "Volkswagen",
+        "model": "Polo",
+        "oil_change_km": 15000,
+        "oil_change_months": 12,
+        "filter_air_km": 30000,
+        "filter_fuel_km": 60000,
+        "spark_plugs_km": 30000,
+        "timing_belt_km": 60000,
+        "filters_km": 30000
+      }
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Vento",
+      "fuel": ["nafta"],
+      "year_from": 2014,
+      "intervals": {
+        "make": "Volkswagen",
+        "model": "Vento",
+        "oil_change_km": 15000,
+        "oil_change_months": 12,
+        "filter_air_km": 30000,
+        "filter_fuel_km": 60000,
+        "spark_plugs_km": 30000,
+        "timing_belt_km": 60000,
+        "filters_km": 30000
+      }
+    },
+    {
+      "make": "Volkswagen",
+      "model": "Amarok",
+      "fuel": ["diesel"],
+      "year_from": 2011,
+      "intervals": {
+        "make": "Volkswagen",
+        "model": "Amarok",
+        "oil_change_km": 15000,
+        "oil_change_months": 12,
+        "filter_air_km": 30000,
+        "filter_fuel_km": 60000,
+        "spark_plugs_km": 0,
+        "timing_belt_km": 0,
+        "filters_km": 30000
+      }
+    },
+    {
+      "make": "Ford",
+      "model": "Ranger",
+      "fuel": ["diesel", "nafta"],
+      "year_from": 2012,
+      "intervals": {
+        "make": "Ford",
+        "model": "Ranger",
+        "oil_change_km": 10000,
+        "oil_change_months": 12,
+        "filter_air_km": 20000,
+        "filter_fuel_km": 40000,
+        "spark_plugs_km": 40000,
+        "timing_belt_km": 0,
+        "filters_km": 20000
+      }
+    },
+    {
+      "make": "Ford",
+      "model": "EcoSport",
+      "fuel": ["nafta"],
+      "year_from": 2012,
+      "intervals": {
+        "make": "Ford",
+        "model": "EcoSport",
+        "oil_change_km": 10000,
+        "oil_change_months": 12,
+        "filter_air_km": 20000,
+        "filter_fuel_km": 40000,
+        "spark_plugs_km": 40000,
+        "timing_belt_km": 90000,
+        "filters_km": 20000
+      }
+    },
+    {
+      "make": "Fiat",
+      "model": "Cronos",
+      "fuel": ["nafta", "gnc"],
+      "year_from": 2018,
+      "intervals": {
+        "make": "Fiat",
+        "model": "Cronos",
+        "oil_change_km": 15000,
+        "oil_change_months": 12,
+        "filter_air_km": 30000,
+        "filter_fuel_km": 60000,
+        "spark_plugs_km": 30000,
+        "timing_belt_km": 120000,
+        "filters_km": 30000
+      }
+    },
+    {
+      "make": "Fiat",
+      "model": "Argo",
+      "fuel": ["nafta"],
+      "year_from": 2017,
+      "intervals": {
+        "make": "Fiat",
+        "model": "Argo",
+        "oil_change_km": 15000,
+        "oil_change_months": 12,
+        "filter_air_km": 30000,
+        "filter_fuel_km": 60000,
+        "spark_plugs_km": 30000,
+        "timing_belt_km": 120000,
+        "filters_km": 30000
+      }
+    },
+    {
+      "make": "Fiat",
+      "model": "Toro",
+      "fuel": ["diesel", "nafta"],
+      "year_from": 2016,
+      "intervals": {
+        "make": "Fiat",
+        "model": "Toro",
+        "oil_change_km": 15000,
+        "oil_change_months": 12,
+        "filter_air_km": 30000,
+        "filter_fuel_km": 60000,
+        "spark_plugs_km": 30000,
+        "timing_belt_km": 0,
+        "filters_km": 30000
+      }
+    },
+    {
+      "make": "Renault",
+      "model": "Sandero",
+      "fuel": ["nafta", "gnc"],
+      "year_from": 2013,
+      "intervals": {
+        "make": "Renault",
+        "model": "Sandero",
+        "oil_change_km": 10000,
+        "oil_change_months": 12,
+        "filter_air_km": 20000,
+        "filter_fuel_km": 40000,
+        "spark_plugs_km": 40000,
+        "timing_belt_km": 90000,
+        "filters_km": 20000
+      }
+    },
+    {
+      "make": "Renault",
+      "model": "Duster",
+      "fuel": ["nafta", "diesel"],
+      "year_from": 2012,
+      "intervals": {
+        "make": "Renault",
+        "model": "Duster",
+        "oil_change_km": 10000,
+        "oil_change_months": 12,
+        "filter_air_km": 20000,
+        "filter_fuel_km": 40000,
+        "spark_plugs_km": 40000,
+        "timing_belt_km": 90000,
+        "filters_km": 20000
+      }
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Onix",
+      "fuel": ["nafta", "gnc"],
+      "year_from": 2013,
+      "intervals": {
+        "make": "Chevrolet",
+        "model": "Onix",
+        "oil_change_km": 15000,
+        "oil_change_months": 12,
+        "filter_air_km": 30000,
+        "filter_fuel_km": 60000,
+        "spark_plugs_km": 30000,
+        "timing_belt_km": 0,
+        "filters_km": 30000
+      }
+    }
+  ],
+  "gnc_modifiers": {
+    "oil_change_km_multiplier": 0.7,
+    "spark_plugs_km_multiplier": 0.6,
+    "valve_check_km": 50000,
+    "valve_check_months": 12
+  }
+}
