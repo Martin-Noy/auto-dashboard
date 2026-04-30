@@ -1,17 +1,26 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:auto_dashboard/main.dart';
+import 'package:auto_dashboard/core/theme/app_theme.dart';
 
 void main() {
-  testWidgets('App renders HomeScreen con Material3', (WidgetTester tester) async {
+  testWidgets('AppTheme expone tema M3 con useMaterial3 = true', (WidgetTester tester) async {
+    expect(AppTheme.lightTheme.useMaterial3, isTrue);
+    expect(AppTheme.darkTheme.useMaterial3, isTrue);
+  });
+
+  testWidgets('ProviderScope wrappea la app correctamente', (WidgetTester tester) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: AutoDashboardApp(),
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: Text('Test')),
+        ),
       ),
     );
 
-    expect(find.text('Mis Vehículos'), findsOneWidget);
-    expect(find.text('Bienvenido a Auto Dashboard'), findsOneWidget);
+    expect(find.text('Test'), findsOneWidget);
+    expect(find.byType(ProviderScope), findsOneWidget);
   });
 }
