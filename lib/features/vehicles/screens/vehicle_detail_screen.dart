@@ -2,7 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../domain/models/maintenance_status.dart';
+import '../../../domain/models/service_record.dart';
 import '../../../domain/models/vehicle.dart';
+import '../../services/providers/maintenance_status_provider.dart';
+import '../../services/providers/maintenance_type_providers.dart';
+import '../../services/providers/service_record_providers.dart';
+import '../../services/widgets/maintenance_status_card.dart';
+import '../../services/widgets/recent_services_card.dart';
 import '../providers/vehicle_providers.dart';
 import '../providers/vehicle_mutation_provider.dart';
 import '../widgets/km_update_sheet.dart';
@@ -17,6 +24,11 @@ class VehicleDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vehicleAsync = ref.watch(vehicleByIdProvider(vehicleId));
+    final maintenanceStatusAsync =
+        ref.watch(maintenanceStatusProvider(vehicleId));
+    final serviceRecordsAsync =
+        ref.watch(serviceRecordsByVehicleProvider(vehicleId));
+    final maintenanceTypesAsync = ref.watch(maintenanceTypesProvider);
 
     return vehicleAsync.when(
       loading: () => const Scaffold(
@@ -32,11 +44,25 @@ class VehicleDetailScreen extends ConsumerWidget {
             body: const Center(child: Text('Vehículo no encontrado')),
           );
         }
+
+        final statuses = maintenanceStatusAsync.valueOrNull ?? [];
+        final allRecords = serviceRecordsAsync.valueOrNull ?? [];
+        final recentRecords = allRecords.take(3).toList();
+        final typesList = maintenanceTypesAsync.valueOrNull ?? [];
+        final typesMap = {for (final t in typesList) t.id: t};
+
         return VehicleDetailBody(
           vehicle: vehicle,
+          maintenanceStatuses: statuses,
+          recentServiceRecords: recentRecords,
+          typeLabelFor: (r) =>
+              typesMap[r.maintenanceTypeId]?.nameEs ??
+              r.maintenanceTypeId.toString(),
           onEdit: () => context.go('/vehicles/${vehicle.id}/edit'),
           onDelete: () => _confirmDelete(context, ref, vehicle),
           onKmUpdate: () => _showKmSheet(context, ref, vehicle),
+          onVerTodoTap: () =>
+              context.go('/vehicles/${vehicle.id}/services'),
         );
       },
     );
@@ -98,12 +124,20 @@ class VehicleDetailBody extends StatelessWidget {
     required this.onEdit,
     required this.onDelete,
     required this.onKmUpdate,
+    required this.onVerTodoTap,
+    this.maintenanceStatuses = const [],
+    this.recentServiceRecords = const [],
+    this.typeLabelFor,
   });
 
   final Vehicle vehicle;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final VoidCallback onKmUpdate;
+  final VoidCallback onVerTodoTap;
+  final List<MaintenanceStatus> maintenanceStatuses;
+  final List<ServiceRecord> recentServiceRecords;
+  final String Function(ServiceRecord)? typeLabelFor;
 
   @override
   Widget build(BuildContext context) {
@@ -170,26 +204,12 @@ class VehicleDetailBody extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Historial de servicios',
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Próximamente',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          MaintenanceStatusCard(statuses: maintenanceStatuses),
+          const SizedBox(height: 12),
+          RecentServicesCard(
+            records: recentServiceRecords,
+            typeLabelFor: typeLabelFor ?? (r) => r.maintenanceTypeId.toString(),
+            onVerTodoTap: onVerTodoTap,
           ),
         ],
       ),

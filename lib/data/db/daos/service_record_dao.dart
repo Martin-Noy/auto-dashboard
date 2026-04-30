@@ -34,6 +34,21 @@ class ServiceRecordDao extends DatabaseAccessor<AppDatabase>
     return db.into(db.serviceRecords).insert(record.toInsertCompanion());
   }
 
+  Future<ServiceRecord?> getById(int vehicleId, int id) async {
+    final row = await (db.select(db.serviceRecords)
+          ..where(
+            (t) => t.vehicleId.equals(vehicleId) & t.id.equals(id),
+          ))
+        .getSingleOrNull();
+    return row?.toDomain();
+  }
+
+  Future<void> updateRecord(ServiceRecord record) async {
+    await db
+        .update(db.serviceRecords)
+        .replace(record.toCompanion());
+  }
+
   Future<void> deleteById(int id) async {
     await (db.delete(db.serviceRecords)..where((t) => t.id.equals(id))).go();
   }
