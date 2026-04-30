@@ -10,6 +10,9 @@ class AppSettings with _$AppSettings {
     required String defaultCurrency,
     required String dateFormat,
     required int kmWarningThreshold,
+    // TODO: product to confirm default (spec says 7)
+    @Default(true) bool notificationsEnabled,
+    @Default(7) int daysBeforeDue,
   }) = _AppSettings;
 
   factory AppSettings.fromJson(Map<String, dynamic> json) =>

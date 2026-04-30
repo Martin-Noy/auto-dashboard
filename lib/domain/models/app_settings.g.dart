@@ -12,6 +12,8 @@ _$AppSettingsImpl _$$AppSettingsImplFromJson(Map<String, dynamic> json) =>
       defaultCurrency: json['default_currency'] as String,
       dateFormat: json['date_format'] as String,
       kmWarningThreshold: (json['km_warning_threshold'] as num).toInt(),
+      notificationsEnabled: json['notifications_enabled'] as bool? ?? true,
+      daysBeforeDue: (json['days_before_due'] as num?)?.toInt() ?? 7,
     );
 
 Map<String, dynamic> _$$AppSettingsImplToJson(_$AppSettingsImpl instance) =>
@@ -20,4 +22,6 @@ Map<String, dynamic> _$$AppSettingsImplToJson(_$AppSettingsImpl instance) =>
       'default_currency': instance.defaultCurrency,
       'date_format': instance.dateFormat,
       'km_warning_threshold': instance.kmWarningThreshold,
+      'notifications_enabled': instance.notificationsEnabled,
+      'days_before_due': instance.daysBeforeDue,
     };

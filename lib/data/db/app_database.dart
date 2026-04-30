@@ -33,13 +33,20 @@ class AppDatabase extends _$AppDatabase {
       : super(executor ?? driftDatabase(name: 'auto_dashboard'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (Migrator m) async {
           await m.createAll();
           await _seedData();
+        },
+        onUpgrade: (Migrator m, int from, int to) async {
+          if (from < 2) {
+            await m.addColumn(reminders, reminders.notificationId);
+            await m.addColumn(settings, settings.notificationsEnabled);
+            await m.addColumn(settings, settings.daysBeforeDue);
+          }
         },
       );
 
@@ -122,6 +129,8 @@ class AppDatabase extends _$AppDatabase {
         defaultCurrency: Value('ARS'),
         dateFormat: Value('dd/MM/yyyy'),
         kmWarningThreshold: Value(500),
+        notificationsEnabled: Value(1),
+        daysBeforeDue: Value(7),
       ),
     );
   }

@@ -9,6 +9,8 @@ extension SettingsRowMapper on SettingRow {
         defaultCurrency: defaultCurrency,
         dateFormat: dateFormat,
         kmWarningThreshold: kmWarningThreshold,
+        notificationsEnabled: notificationsEnabled != 0,
+        daysBeforeDue: daysBeforeDue,
       );
 }
 
@@ -18,5 +20,7 @@ extension AppSettingsToCompanion on AppSettings {
         defaultCurrency: Value(defaultCurrency),
         dateFormat: Value(dateFormat),
         kmWarningThreshold: Value(kmWarningThreshold),
+        notificationsEnabled: Value(notificationsEnabled ? 1 : 0),
+        daysBeforeDue: Value(daysBeforeDue),
       );
 }

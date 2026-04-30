@@ -13,6 +13,7 @@ extension ReminderRowMapper on ReminderRow {
             ? DateTime.fromMillisecondsSinceEpoch(remindAtDate!, isUtc: true)
             : null,
         isDismissed: isDismissed != 0,
+        notificationId: notificationId,
       );
 }
 
@@ -25,5 +26,18 @@ extension ReminderToCompanion on Reminder {
           remindAtDate?.toUtc().millisecondsSinceEpoch,
         ),
         isDismissed: Value(isDismissed ? 1 : 0),
+        notificationId: Value(notificationId),
+      );
+
+  RemindersCompanion toUpsertCompanion() => RemindersCompanion(
+        id: Value(id),
+        vehicleId: Value(vehicleId),
+        maintenanceTypeId: Value(maintenanceTypeId),
+        remindAtKm: Value(remindAtKm),
+        remindAtDate: Value(
+          remindAtDate?.toUtc().millisecondsSinceEpoch,
+        ),
+        isDismissed: Value(isDismissed ? 1 : 0),
+        notificationId: Value(notificationId),
       );
 }

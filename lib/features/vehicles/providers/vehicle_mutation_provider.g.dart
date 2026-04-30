@@ -6,7 +6,7 @@ part of 'vehicle_mutation_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$vehicleMutationHash() => r'aa172bddec47dae5e2a8b269f665e933a2b59295';
+String _$vehicleMutationHash() => r'f2024d79504fa73b22cd302f2bf90fc96e25ec8c';
 
 /// Notifier para mutaciones CRUD de vehículos.
 /// Estado == void porque los reads son via stream (vehicleListProvider).

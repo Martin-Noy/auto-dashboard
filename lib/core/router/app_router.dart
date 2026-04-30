@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:go_router/go_router.dart';
 
+import '../../features/settings/screens/settings_screen.dart';
 import '../../features/vehicles/screens/vehicle_list_screen.dart';
 import '../../features/vehicles/screens/vehicle_detail_screen.dart';
 import '../../features/vehicles/screens/vehicle_form_screen.dart';
@@ -65,6 +68,36 @@ class AppRouter {
           return ServiceFormScreen(vehicleId: id, serviceId: serviceId);
         },
       ),
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
     ],
   );
+
+  /// Callback que recibe el payload de la notificación y navega al vehículo.
+  ///
+  /// Formato del payload: `{"vehicleId": "42"}`
+  /// Si el vehicleId no es parseable o es null, navega a la lista de vehículos.
+  static void onNotificationTap(String? payload) {
+    if (payload == null) {
+      router.go('/vehicles');
+      return;
+    }
+
+    try {
+      final data = jsonDecode(payload) as Map<String, dynamic>;
+      final vehicleIdStr = data['vehicleId'] as String?;
+      final vehicleId = vehicleIdStr != null ? int.tryParse(vehicleIdStr) : null;
+
+      if (vehicleId != null) {
+        router.go('/vehicles/$vehicleId');
+      } else {
+        router.go('/vehicles');
+      }
+    } catch (_) {
+      // Payload malformado — navegar a lista
+      router.go('/vehicles');
+    }
+  }
 }

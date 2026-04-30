@@ -3,7 +3,7 @@ class AppConstants {
   AppConstants._();
 
   /// Versión actual del schema de la base de datos.
-  static const int schemaVersion = 1;
+  static const int schemaVersion = 2;
 
   /// Ruta del asset con los intervalos de mantenimiento.
   static const String maintenanceIntervalsAsset =

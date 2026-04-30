@@ -38,9 +38,31 @@ class Settings extends Table with TableInfo<Settings, SettingRow> {
       requiredDuringInsert: false,
       $customConstraints: 'NOT NULL DEFAULT 500',
       defaultValue: const CustomExpression('500'));
+  static const VerificationMeta _notificationsEnabledMeta =
+      const VerificationMeta('notificationsEnabled');
+  late final GeneratedColumn<int> notificationsEnabled = GeneratedColumn<int>(
+      'notifications_enabled', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      $customConstraints: 'NOT NULL DEFAULT 1',
+      defaultValue: const CustomExpression('1'));
+  static const VerificationMeta _daysBeforeDueMeta =
+      const VerificationMeta('daysBeforeDue');
+  late final GeneratedColumn<int> daysBeforeDue = GeneratedColumn<int>(
+      'days_before_due', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      $customConstraints: 'NOT NULL DEFAULT 7',
+      defaultValue: const CustomExpression('7'));
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, defaultCurrency, dateFormat, kmWarningThreshold];
+  List<GeneratedColumn> get $columns => [
+        id,
+        defaultCurrency,
+        dateFormat,
+        kmWarningThreshold,
+        notificationsEnabled,
+        daysBeforeDue
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -72,6 +94,18 @@ class Settings extends Table with TableInfo<Settings, SettingRow> {
           kmWarningThreshold.isAcceptableOrUnknown(
               data['km_warning_threshold']!, _kmWarningThresholdMeta));
     }
+    if (data.containsKey('notifications_enabled')) {
+      context.handle(
+          _notificationsEnabledMeta,
+          notificationsEnabled.isAcceptableOrUnknown(
+              data['notifications_enabled']!, _notificationsEnabledMeta));
+    }
+    if (data.containsKey('days_before_due')) {
+      context.handle(
+          _daysBeforeDueMeta,
+          daysBeforeDue.isAcceptableOrUnknown(
+              data['days_before_due']!, _daysBeforeDueMeta));
+    }
     return context;
   }
 
@@ -89,6 +123,10 @@ class Settings extends Table with TableInfo<Settings, SettingRow> {
           .read(DriftSqlType.string, data['${effectivePrefix}date_format'])!,
       kmWarningThreshold: attachedDatabase.typeMapping.read(
           DriftSqlType.int, data['${effectivePrefix}km_warning_threshold'])!,
+      notificationsEnabled: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}notifications_enabled'])!,
+      daysBeforeDue: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}days_before_due'])!,
     );
   }
 
@@ -106,11 +144,17 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
   final String defaultCurrency;
   final String dateFormat;
   final int kmWarningThreshold;
+
+  /// TODO: product to confirm default (spec says 7)
+  final int notificationsEnabled;
+  final int daysBeforeDue;
   const SettingRow(
       {required this.id,
       required this.defaultCurrency,
       required this.dateFormat,
-      required this.kmWarningThreshold});
+      required this.kmWarningThreshold,
+      required this.notificationsEnabled,
+      required this.daysBeforeDue});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -118,6 +162,8 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
     map['default_currency'] = Variable<String>(defaultCurrency);
     map['date_format'] = Variable<String>(dateFormat);
     map['km_warning_threshold'] = Variable<int>(kmWarningThreshold);
+    map['notifications_enabled'] = Variable<int>(notificationsEnabled);
+    map['days_before_due'] = Variable<int>(daysBeforeDue);
     return map;
   }
 
@@ -127,6 +173,8 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
       defaultCurrency: Value(defaultCurrency),
       dateFormat: Value(dateFormat),
       kmWarningThreshold: Value(kmWarningThreshold),
+      notificationsEnabled: Value(notificationsEnabled),
+      daysBeforeDue: Value(daysBeforeDue),
     );
   }
 
@@ -139,6 +187,9 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
       dateFormat: serializer.fromJson<String>(json['date_format']),
       kmWarningThreshold:
           serializer.fromJson<int>(json['km_warning_threshold']),
+      notificationsEnabled:
+          serializer.fromJson<int>(json['notifications_enabled']),
+      daysBeforeDue: serializer.fromJson<int>(json['days_before_due']),
     );
   }
   @override
@@ -149,6 +200,8 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
       'default_currency': serializer.toJson<String>(defaultCurrency),
       'date_format': serializer.toJson<String>(dateFormat),
       'km_warning_threshold': serializer.toJson<int>(kmWarningThreshold),
+      'notifications_enabled': serializer.toJson<int>(notificationsEnabled),
+      'days_before_due': serializer.toJson<int>(daysBeforeDue),
     };
   }
 
@@ -156,12 +209,16 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
           {int? id,
           String? defaultCurrency,
           String? dateFormat,
-          int? kmWarningThreshold}) =>
+          int? kmWarningThreshold,
+          int? notificationsEnabled,
+          int? daysBeforeDue}) =>
       SettingRow(
         id: id ?? this.id,
         defaultCurrency: defaultCurrency ?? this.defaultCurrency,
         dateFormat: dateFormat ?? this.dateFormat,
         kmWarningThreshold: kmWarningThreshold ?? this.kmWarningThreshold,
+        notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+        daysBeforeDue: daysBeforeDue ?? this.daysBeforeDue,
       );
   SettingRow copyWithCompanion(SettingsCompanion data) {
     return SettingRow(
@@ -174,6 +231,12 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
       kmWarningThreshold: data.kmWarningThreshold.present
           ? data.kmWarningThreshold.value
           : this.kmWarningThreshold,
+      notificationsEnabled: data.notificationsEnabled.present
+          ? data.notificationsEnabled.value
+          : this.notificationsEnabled,
+      daysBeforeDue: data.daysBeforeDue.present
+          ? data.daysBeforeDue.value
+          : this.daysBeforeDue,
     );
   }
 
@@ -183,14 +246,16 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
           ..write('id: $id, ')
           ..write('defaultCurrency: $defaultCurrency, ')
           ..write('dateFormat: $dateFormat, ')
-          ..write('kmWarningThreshold: $kmWarningThreshold')
+          ..write('kmWarningThreshold: $kmWarningThreshold, ')
+          ..write('notificationsEnabled: $notificationsEnabled, ')
+          ..write('daysBeforeDue: $daysBeforeDue')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, defaultCurrency, dateFormat, kmWarningThreshold);
+  int get hashCode => Object.hash(id, defaultCurrency, dateFormat,
+      kmWarningThreshold, notificationsEnabled, daysBeforeDue);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -198,7 +263,9 @@ class SettingRow extends DataClass implements Insertable<SettingRow> {
           other.id == this.id &&
           other.defaultCurrency == this.defaultCurrency &&
           other.dateFormat == this.dateFormat &&
-          other.kmWarningThreshold == this.kmWarningThreshold);
+          other.kmWarningThreshold == this.kmWarningThreshold &&
+          other.notificationsEnabled == this.notificationsEnabled &&
+          other.daysBeforeDue == this.daysBeforeDue);
 }
 
 class SettingsCompanion extends UpdateCompanion<SettingRow> {
@@ -206,23 +273,31 @@ class SettingsCompanion extends UpdateCompanion<SettingRow> {
   final Value<String> defaultCurrency;
   final Value<String> dateFormat;
   final Value<int> kmWarningThreshold;
+  final Value<int> notificationsEnabled;
+  final Value<int> daysBeforeDue;
   const SettingsCompanion({
     this.id = const Value.absent(),
     this.defaultCurrency = const Value.absent(),
     this.dateFormat = const Value.absent(),
     this.kmWarningThreshold = const Value.absent(),
+    this.notificationsEnabled = const Value.absent(),
+    this.daysBeforeDue = const Value.absent(),
   });
   SettingsCompanion.insert({
     this.id = const Value.absent(),
     this.defaultCurrency = const Value.absent(),
     this.dateFormat = const Value.absent(),
     this.kmWarningThreshold = const Value.absent(),
+    this.notificationsEnabled = const Value.absent(),
+    this.daysBeforeDue = const Value.absent(),
   });
   static Insertable<SettingRow> custom({
     Expression<int>? id,
     Expression<String>? defaultCurrency,
     Expression<String>? dateFormat,
     Expression<int>? kmWarningThreshold,
+    Expression<int>? notificationsEnabled,
+    Expression<int>? daysBeforeDue,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -230,6 +305,9 @@ class SettingsCompanion extends UpdateCompanion<SettingRow> {
       if (dateFormat != null) 'date_format': dateFormat,
       if (kmWarningThreshold != null)
         'km_warning_threshold': kmWarningThreshold,
+      if (notificationsEnabled != null)
+        'notifications_enabled': notificationsEnabled,
+      if (daysBeforeDue != null) 'days_before_due': daysBeforeDue,
     });
   }
 
@@ -237,12 +315,16 @@ class SettingsCompanion extends UpdateCompanion<SettingRow> {
       {Value<int>? id,
       Value<String>? defaultCurrency,
       Value<String>? dateFormat,
-      Value<int>? kmWarningThreshold}) {
+      Value<int>? kmWarningThreshold,
+      Value<int>? notificationsEnabled,
+      Value<int>? daysBeforeDue}) {
     return SettingsCompanion(
       id: id ?? this.id,
       defaultCurrency: defaultCurrency ?? this.defaultCurrency,
       dateFormat: dateFormat ?? this.dateFormat,
       kmWarningThreshold: kmWarningThreshold ?? this.kmWarningThreshold,
+      notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+      daysBeforeDue: daysBeforeDue ?? this.daysBeforeDue,
     );
   }
 
@@ -261,6 +343,12 @@ class SettingsCompanion extends UpdateCompanion<SettingRow> {
     if (kmWarningThreshold.present) {
       map['km_warning_threshold'] = Variable<int>(kmWarningThreshold.value);
     }
+    if (notificationsEnabled.present) {
+      map['notifications_enabled'] = Variable<int>(notificationsEnabled.value);
+    }
+    if (daysBeforeDue.present) {
+      map['days_before_due'] = Variable<int>(daysBeforeDue.value);
+    }
     return map;
   }
 
@@ -270,7 +358,9 @@ class SettingsCompanion extends UpdateCompanion<SettingRow> {
           ..write('id: $id, ')
           ..write('defaultCurrency: $defaultCurrency, ')
           ..write('dateFormat: $dateFormat, ')
-          ..write('kmWarningThreshold: $kmWarningThreshold')
+          ..write('kmWarningThreshold: $kmWarningThreshold, ')
+          ..write('notificationsEnabled: $notificationsEnabled, ')
+          ..write('daysBeforeDue: $daysBeforeDue')
           ..write(')'))
         .toString();
   }
@@ -324,9 +414,23 @@ class Reminders extends Table with TableInfo<Reminders, ReminderRow> {
       requiredDuringInsert: false,
       $customConstraints: 'NOT NULL DEFAULT 0',
       defaultValue: const CustomExpression('0'));
+  static const VerificationMeta _notificationIdMeta =
+      const VerificationMeta('notificationId');
+  late final GeneratedColumn<int> notificationId = GeneratedColumn<int>(
+      'notification_id', aliasedName, true,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      $customConstraints: '');
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, vehicleId, maintenanceTypeId, remindAtKm, remindAtDate, isDismissed];
+  List<GeneratedColumn> get $columns => [
+        id,
+        vehicleId,
+        maintenanceTypeId,
+        remindAtKm,
+        remindAtDate,
+        isDismissed,
+        notificationId
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -372,6 +476,12 @@ class Reminders extends Table with TableInfo<Reminders, ReminderRow> {
           isDismissed.isAcceptableOrUnknown(
               data['is_dismissed']!, _isDismissedMeta));
     }
+    if (data.containsKey('notification_id')) {
+      context.handle(
+          _notificationIdMeta,
+          notificationId.isAcceptableOrUnknown(
+              data['notification_id']!, _notificationIdMeta));
+    }
     return context;
   }
 
@@ -393,6 +503,8 @@ class Reminders extends Table with TableInfo<Reminders, ReminderRow> {
           .read(DriftSqlType.int, data['${effectivePrefix}remind_at_date']),
       isDismissed: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}is_dismissed'])!,
+      notificationId: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}notification_id']),
     );
   }
 
@@ -412,13 +524,15 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
   final int? remindAtKm;
   final int? remindAtDate;
   final int isDismissed;
+  final int? notificationId;
   const ReminderRow(
       {required this.id,
       required this.vehicleId,
       required this.maintenanceTypeId,
       this.remindAtKm,
       this.remindAtDate,
-      required this.isDismissed});
+      required this.isDismissed,
+      this.notificationId});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -432,6 +546,9 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       map['remind_at_date'] = Variable<int>(remindAtDate);
     }
     map['is_dismissed'] = Variable<int>(isDismissed);
+    if (!nullToAbsent || notificationId != null) {
+      map['notification_id'] = Variable<int>(notificationId);
+    }
     return map;
   }
 
@@ -447,6 +564,9 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
           ? const Value.absent()
           : Value(remindAtDate),
       isDismissed: Value(isDismissed),
+      notificationId: notificationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notificationId),
     );
   }
 
@@ -460,6 +580,7 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       remindAtKm: serializer.fromJson<int?>(json['remind_at_km']),
       remindAtDate: serializer.fromJson<int?>(json['remind_at_date']),
       isDismissed: serializer.fromJson<int>(json['is_dismissed']),
+      notificationId: serializer.fromJson<int?>(json['notification_id']),
     );
   }
   @override
@@ -472,6 +593,7 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       'remind_at_km': serializer.toJson<int?>(remindAtKm),
       'remind_at_date': serializer.toJson<int?>(remindAtDate),
       'is_dismissed': serializer.toJson<int>(isDismissed),
+      'notification_id': serializer.toJson<int?>(notificationId),
     };
   }
 
@@ -481,7 +603,8 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
           int? maintenanceTypeId,
           Value<int?> remindAtKm = const Value.absent(),
           Value<int?> remindAtDate = const Value.absent(),
-          int? isDismissed}) =>
+          int? isDismissed,
+          Value<int?> notificationId = const Value.absent()}) =>
       ReminderRow(
         id: id ?? this.id,
         vehicleId: vehicleId ?? this.vehicleId,
@@ -490,6 +613,8 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
         remindAtDate:
             remindAtDate.present ? remindAtDate.value : this.remindAtDate,
         isDismissed: isDismissed ?? this.isDismissed,
+        notificationId:
+            notificationId.present ? notificationId.value : this.notificationId,
       );
   ReminderRow copyWithCompanion(RemindersCompanion data) {
     return ReminderRow(
@@ -505,6 +630,9 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
           : this.remindAtDate,
       isDismissed:
           data.isDismissed.present ? data.isDismissed.value : this.isDismissed,
+      notificationId: data.notificationId.present
+          ? data.notificationId.value
+          : this.notificationId,
     );
   }
 
@@ -516,14 +644,15 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
           ..write('maintenanceTypeId: $maintenanceTypeId, ')
           ..write('remindAtKm: $remindAtKm, ')
           ..write('remindAtDate: $remindAtDate, ')
-          ..write('isDismissed: $isDismissed')
+          ..write('isDismissed: $isDismissed, ')
+          ..write('notificationId: $notificationId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
-      id, vehicleId, maintenanceTypeId, remindAtKm, remindAtDate, isDismissed);
+  int get hashCode => Object.hash(id, vehicleId, maintenanceTypeId, remindAtKm,
+      remindAtDate, isDismissed, notificationId);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -533,7 +662,8 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
           other.maintenanceTypeId == this.maintenanceTypeId &&
           other.remindAtKm == this.remindAtKm &&
           other.remindAtDate == this.remindAtDate &&
-          other.isDismissed == this.isDismissed);
+          other.isDismissed == this.isDismissed &&
+          other.notificationId == this.notificationId);
 }
 
 class RemindersCompanion extends UpdateCompanion<ReminderRow> {
@@ -543,6 +673,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
   final Value<int?> remindAtKm;
   final Value<int?> remindAtDate;
   final Value<int> isDismissed;
+  final Value<int?> notificationId;
   const RemindersCompanion({
     this.id = const Value.absent(),
     this.vehicleId = const Value.absent(),
@@ -550,6 +681,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
     this.remindAtKm = const Value.absent(),
     this.remindAtDate = const Value.absent(),
     this.isDismissed = const Value.absent(),
+    this.notificationId = const Value.absent(),
   });
   RemindersCompanion.insert({
     this.id = const Value.absent(),
@@ -558,6 +690,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
     this.remindAtKm = const Value.absent(),
     this.remindAtDate = const Value.absent(),
     this.isDismissed = const Value.absent(),
+    this.notificationId = const Value.absent(),
   })  : vehicleId = Value(vehicleId),
         maintenanceTypeId = Value(maintenanceTypeId);
   static Insertable<ReminderRow> custom({
@@ -567,6 +700,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
     Expression<int>? remindAtKm,
     Expression<int>? remindAtDate,
     Expression<int>? isDismissed,
+    Expression<int>? notificationId,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -575,6 +709,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
       if (remindAtKm != null) 'remind_at_km': remindAtKm,
       if (remindAtDate != null) 'remind_at_date': remindAtDate,
       if (isDismissed != null) 'is_dismissed': isDismissed,
+      if (notificationId != null) 'notification_id': notificationId,
     });
   }
 
@@ -584,7 +719,8 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
       Value<int>? maintenanceTypeId,
       Value<int?>? remindAtKm,
       Value<int?>? remindAtDate,
-      Value<int>? isDismissed}) {
+      Value<int>? isDismissed,
+      Value<int?>? notificationId}) {
     return RemindersCompanion(
       id: id ?? this.id,
       vehicleId: vehicleId ?? this.vehicleId,
@@ -592,6 +728,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
       remindAtKm: remindAtKm ?? this.remindAtKm,
       remindAtDate: remindAtDate ?? this.remindAtDate,
       isDismissed: isDismissed ?? this.isDismissed,
+      notificationId: notificationId ?? this.notificationId,
     );
   }
 
@@ -616,6 +753,9 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
     if (isDismissed.present) {
       map['is_dismissed'] = Variable<int>(isDismissed.value);
     }
+    if (notificationId.present) {
+      map['notification_id'] = Variable<int>(notificationId.value);
+    }
     return map;
   }
 
@@ -627,7 +767,8 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
           ..write('maintenanceTypeId: $maintenanceTypeId, ')
           ..write('remindAtKm: $remindAtKm, ')
           ..write('remindAtDate: $remindAtDate, ')
-          ..write('isDismissed: $isDismissed')
+          ..write('isDismissed: $isDismissed, ')
+          ..write('notificationId: $notificationId')
           ..write(')'))
         .toString();
   }
@@ -2164,12 +2305,16 @@ typedef $SettingsCreateCompanionBuilder = SettingsCompanion Function({
   Value<String> defaultCurrency,
   Value<String> dateFormat,
   Value<int> kmWarningThreshold,
+  Value<int> notificationsEnabled,
+  Value<int> daysBeforeDue,
 });
 typedef $SettingsUpdateCompanionBuilder = SettingsCompanion Function({
   Value<int> id,
   Value<String> defaultCurrency,
   Value<String> dateFormat,
   Value<int> kmWarningThreshold,
+  Value<int> notificationsEnabled,
+  Value<int> daysBeforeDue,
 });
 
 class $SettingsFilterComposer extends Composer<_$AppDatabase, Settings> {
@@ -2193,6 +2338,13 @@ class $SettingsFilterComposer extends Composer<_$AppDatabase, Settings> {
   ColumnFilters<int> get kmWarningThreshold => $composableBuilder(
       column: $table.kmWarningThreshold,
       builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get notificationsEnabled => $composableBuilder(
+      column: $table.notificationsEnabled,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get daysBeforeDue => $composableBuilder(
+      column: $table.daysBeforeDue, builder: (column) => ColumnFilters(column));
 }
 
 class $SettingsOrderingComposer extends Composer<_$AppDatabase, Settings> {
@@ -2216,6 +2368,14 @@ class $SettingsOrderingComposer extends Composer<_$AppDatabase, Settings> {
   ColumnOrderings<int> get kmWarningThreshold => $composableBuilder(
       column: $table.kmWarningThreshold,
       builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get notificationsEnabled => $composableBuilder(
+      column: $table.notificationsEnabled,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get daysBeforeDue => $composableBuilder(
+      column: $table.daysBeforeDue,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $SettingsAnnotationComposer extends Composer<_$AppDatabase, Settings> {
@@ -2237,6 +2397,12 @@ class $SettingsAnnotationComposer extends Composer<_$AppDatabase, Settings> {
 
   GeneratedColumn<int> get kmWarningThreshold => $composableBuilder(
       column: $table.kmWarningThreshold, builder: (column) => column);
+
+  GeneratedColumn<int> get notificationsEnabled => $composableBuilder(
+      column: $table.notificationsEnabled, builder: (column) => column);
+
+  GeneratedColumn<int> get daysBeforeDue => $composableBuilder(
+      column: $table.daysBeforeDue, builder: (column) => column);
 }
 
 class $SettingsTableManager extends RootTableManager<
@@ -2266,24 +2432,32 @@ class $SettingsTableManager extends RootTableManager<
             Value<String> defaultCurrency = const Value.absent(),
             Value<String> dateFormat = const Value.absent(),
             Value<int> kmWarningThreshold = const Value.absent(),
+            Value<int> notificationsEnabled = const Value.absent(),
+            Value<int> daysBeforeDue = const Value.absent(),
           }) =>
               SettingsCompanion(
             id: id,
             defaultCurrency: defaultCurrency,
             dateFormat: dateFormat,
             kmWarningThreshold: kmWarningThreshold,
+            notificationsEnabled: notificationsEnabled,
+            daysBeforeDue: daysBeforeDue,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
             Value<String> defaultCurrency = const Value.absent(),
             Value<String> dateFormat = const Value.absent(),
             Value<int> kmWarningThreshold = const Value.absent(),
+            Value<int> notificationsEnabled = const Value.absent(),
+            Value<int> daysBeforeDue = const Value.absent(),
           }) =>
               SettingsCompanion.insert(
             id: id,
             defaultCurrency: defaultCurrency,
             dateFormat: dateFormat,
             kmWarningThreshold: kmWarningThreshold,
+            notificationsEnabled: notificationsEnabled,
+            daysBeforeDue: daysBeforeDue,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
@@ -2311,6 +2485,7 @@ typedef $RemindersCreateCompanionBuilder = RemindersCompanion Function({
   Value<int?> remindAtKm,
   Value<int?> remindAtDate,
   Value<int> isDismissed,
+  Value<int?> notificationId,
 });
 typedef $RemindersUpdateCompanionBuilder = RemindersCompanion Function({
   Value<int> id,
@@ -2319,6 +2494,7 @@ typedef $RemindersUpdateCompanionBuilder = RemindersCompanion Function({
   Value<int?> remindAtKm,
   Value<int?> remindAtDate,
   Value<int> isDismissed,
+  Value<int?> notificationId,
 });
 
 class $RemindersFilterComposer extends Composer<_$AppDatabase, Reminders> {
@@ -2347,6 +2523,10 @@ class $RemindersFilterComposer extends Composer<_$AppDatabase, Reminders> {
 
   ColumnFilters<int> get isDismissed => $composableBuilder(
       column: $table.isDismissed, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get notificationId => $composableBuilder(
+      column: $table.notificationId,
+      builder: (column) => ColumnFilters(column));
 }
 
 class $RemindersOrderingComposer extends Composer<_$AppDatabase, Reminders> {
@@ -2376,6 +2556,10 @@ class $RemindersOrderingComposer extends Composer<_$AppDatabase, Reminders> {
 
   ColumnOrderings<int> get isDismissed => $composableBuilder(
       column: $table.isDismissed, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get notificationId => $composableBuilder(
+      column: $table.notificationId,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $RemindersAnnotationComposer extends Composer<_$AppDatabase, Reminders> {
@@ -2403,6 +2587,9 @@ class $RemindersAnnotationComposer extends Composer<_$AppDatabase, Reminders> {
 
   GeneratedColumn<int> get isDismissed => $composableBuilder(
       column: $table.isDismissed, builder: (column) => column);
+
+  GeneratedColumn<int> get notificationId => $composableBuilder(
+      column: $table.notificationId, builder: (column) => column);
 }
 
 class $RemindersTableManager extends RootTableManager<
@@ -2434,6 +2621,7 @@ class $RemindersTableManager extends RootTableManager<
             Value<int?> remindAtKm = const Value.absent(),
             Value<int?> remindAtDate = const Value.absent(),
             Value<int> isDismissed = const Value.absent(),
+            Value<int?> notificationId = const Value.absent(),
           }) =>
               RemindersCompanion(
             id: id,
@@ -2442,6 +2630,7 @@ class $RemindersTableManager extends RootTableManager<
             remindAtKm: remindAtKm,
             remindAtDate: remindAtDate,
             isDismissed: isDismissed,
+            notificationId: notificationId,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
@@ -2450,6 +2639,7 @@ class $RemindersTableManager extends RootTableManager<
             Value<int?> remindAtKm = const Value.absent(),
             Value<int?> remindAtDate = const Value.absent(),
             Value<int> isDismissed = const Value.absent(),
+            Value<int?> notificationId = const Value.absent(),
           }) =>
               RemindersCompanion.insert(
             id: id,
@@ -2458,6 +2648,7 @@ class $RemindersTableManager extends RootTableManager<
             remindAtKm: remindAtKm,
             remindAtDate: remindAtDate,
             isDismissed: isDismissed,
+            notificationId: notificationId,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))

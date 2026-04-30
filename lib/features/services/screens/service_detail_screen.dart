@@ -28,7 +28,7 @@ class ServiceDetailScreen extends ConsumerWidget {
 
     final record = recordAsync.valueOrNull;
     final types = typesAsync.valueOrNull ?? [];
-    final typeMap = {for (final t in types) t.id: t.label};
+    final typeMap = {for (final t in types) t.id: t.nameEs};
 
     if (recordAsync.isLoading || typesAsync.isLoading) {
       return const Scaffold(

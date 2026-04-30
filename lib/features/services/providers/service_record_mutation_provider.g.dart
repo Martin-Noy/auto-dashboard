@@ -7,7 +7,7 @@ part of 'service_record_mutation_provider.dart';
 // **************************************************************************
 
 String _$serviceRecordMutationHash() =>
-    r'deadd22c52425f7e62c61a68f9736917dfeb6d76';
+    r'2bc1b1a3c63fb9d9bd424a145d98e39f8f7a15c6';
 
 /// Notifier para mutaciones CRUD de registros de service.
 /// Estado == void porque los reads se hacen via stream (serviceRecordsByVehicleProvider).

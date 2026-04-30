@@ -22,7 +22,7 @@ class ServiceListScreen extends ConsumerWidget {
 
     final records = recordsAsync.valueOrNull ?? [];
     final types = typesAsync.valueOrNull ?? [];
-    final typeMap = {for (final t in types) t.id: t.label};
+    final typeMap = {for (final t in types) t.id: t.nameEs};
 
     final isLoading = recordsAsync.isLoading || typesAsync.isLoading;
     final error = recordsAsync.error ?? typesAsync.error;

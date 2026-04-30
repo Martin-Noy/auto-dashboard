@@ -11,5 +11,6 @@ class Reminder with _$Reminder {
     int? remindAtKm,
     DateTime? remindAtDate,
     required bool isDismissed,
+    int? notificationId,
   }) = _Reminder;
 }

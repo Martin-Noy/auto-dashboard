@@ -23,7 +23,10 @@ mixin _$AppSettings {
   int get id => throw _privateConstructorUsedError;
   String get defaultCurrency => throw _privateConstructorUsedError;
   String get dateFormat => throw _privateConstructorUsedError;
-  int get kmWarningThreshold => throw _privateConstructorUsedError;
+  int get kmWarningThreshold =>
+      throw _privateConstructorUsedError; // TODO: product to confirm default (spec says 7)
+  bool get notificationsEnabled => throw _privateConstructorUsedError;
+  int get daysBeforeDue => throw _privateConstructorUsedError;
 
   /// Serializes this AppSettings to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -45,7 +48,9 @@ abstract class $AppSettingsCopyWith<$Res> {
       {int id,
       String defaultCurrency,
       String dateFormat,
-      int kmWarningThreshold});
+      int kmWarningThreshold,
+      bool notificationsEnabled,
+      int daysBeforeDue});
 }
 
 /// @nodoc
@@ -67,6 +72,8 @@ class _$AppSettingsCopyWithImpl<$Res, $Val extends AppSettings>
     Object? defaultCurrency = null,
     Object? dateFormat = null,
     Object? kmWarningThreshold = null,
+    Object? notificationsEnabled = null,
+    Object? daysBeforeDue = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -85,6 +92,14 @@ class _$AppSettingsCopyWithImpl<$Res, $Val extends AppSettings>
           ? _value.kmWarningThreshold
           : kmWarningThreshold // ignore: cast_nullable_to_non_nullable
               as int,
+      notificationsEnabled: null == notificationsEnabled
+          ? _value.notificationsEnabled
+          : notificationsEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      daysBeforeDue: null == daysBeforeDue
+          ? _value.daysBeforeDue
+          : daysBeforeDue // ignore: cast_nullable_to_non_nullable
+              as int,
     ) as $Val);
   }
 }
@@ -101,7 +116,9 @@ abstract class _$$AppSettingsImplCopyWith<$Res>
       {int id,
       String defaultCurrency,
       String dateFormat,
-      int kmWarningThreshold});
+      int kmWarningThreshold,
+      bool notificationsEnabled,
+      int daysBeforeDue});
 }
 
 /// @nodoc
@@ -121,6 +138,8 @@ class __$$AppSettingsImplCopyWithImpl<$Res>
     Object? defaultCurrency = null,
     Object? dateFormat = null,
     Object? kmWarningThreshold = null,
+    Object? notificationsEnabled = null,
+    Object? daysBeforeDue = null,
   }) {
     return _then(_$AppSettingsImpl(
       id: null == id
@@ -139,6 +158,14 @@ class __$$AppSettingsImplCopyWithImpl<$Res>
           ? _value.kmWarningThreshold
           : kmWarningThreshold // ignore: cast_nullable_to_non_nullable
               as int,
+      notificationsEnabled: null == notificationsEnabled
+          ? _value.notificationsEnabled
+          : notificationsEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      daysBeforeDue: null == daysBeforeDue
+          ? _value.daysBeforeDue
+          : daysBeforeDue // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -150,7 +177,9 @@ class _$AppSettingsImpl implements _AppSettings {
       {required this.id,
       required this.defaultCurrency,
       required this.dateFormat,
-      required this.kmWarningThreshold});
+      required this.kmWarningThreshold,
+      this.notificationsEnabled = true,
+      this.daysBeforeDue = 7});
 
   factory _$AppSettingsImpl.fromJson(Map<String, dynamic> json) =>
       _$$AppSettingsImplFromJson(json);
@@ -163,10 +192,17 @@ class _$AppSettingsImpl implements _AppSettings {
   final String dateFormat;
   @override
   final int kmWarningThreshold;
+// TODO: product to confirm default (spec says 7)
+  @override
+  @JsonKey()
+  final bool notificationsEnabled;
+  @override
+  @JsonKey()
+  final int daysBeforeDue;
 
   @override
   String toString() {
-    return 'AppSettings(id: $id, defaultCurrency: $defaultCurrency, dateFormat: $dateFormat, kmWarningThreshold: $kmWarningThreshold)';
+    return 'AppSettings(id: $id, defaultCurrency: $defaultCurrency, dateFormat: $dateFormat, kmWarningThreshold: $kmWarningThreshold, notificationsEnabled: $notificationsEnabled, daysBeforeDue: $daysBeforeDue)';
   }
 
   @override
@@ -180,13 +216,17 @@ class _$AppSettingsImpl implements _AppSettings {
             (identical(other.dateFormat, dateFormat) ||
                 other.dateFormat == dateFormat) &&
             (identical(other.kmWarningThreshold, kmWarningThreshold) ||
-                other.kmWarningThreshold == kmWarningThreshold));
+                other.kmWarningThreshold == kmWarningThreshold) &&
+            (identical(other.notificationsEnabled, notificationsEnabled) ||
+                other.notificationsEnabled == notificationsEnabled) &&
+            (identical(other.daysBeforeDue, daysBeforeDue) ||
+                other.daysBeforeDue == daysBeforeDue));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, defaultCurrency, dateFormat, kmWarningThreshold);
+  int get hashCode => Object.hash(runtimeType, id, defaultCurrency, dateFormat,
+      kmWarningThreshold, notificationsEnabled, daysBeforeDue);
 
   /// Create a copy of AppSettings
   /// with the given fields replaced by the non-null parameter values.
@@ -209,7 +249,9 @@ abstract class _AppSettings implements AppSettings {
       {required final int id,
       required final String defaultCurrency,
       required final String dateFormat,
-      required final int kmWarningThreshold}) = _$AppSettingsImpl;
+      required final int kmWarningThreshold,
+      final bool notificationsEnabled,
+      final int daysBeforeDue}) = _$AppSettingsImpl;
 
   factory _AppSettings.fromJson(Map<String, dynamic> json) =
       _$AppSettingsImpl.fromJson;
@@ -221,7 +263,11 @@ abstract class _AppSettings implements AppSettings {
   @override
   String get dateFormat;
   @override
-  int get kmWarningThreshold;
+  int get kmWarningThreshold; // TODO: product to confirm default (spec says 7)
+  @override
+  bool get notificationsEnabled;
+  @override
+  int get daysBeforeDue;
 
   /// Create a copy of AppSettings
   /// with the given fields replaced by the non-null parameter values.

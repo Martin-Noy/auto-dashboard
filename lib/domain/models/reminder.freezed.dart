@@ -22,6 +22,7 @@ mixin _$Reminder {
   int? get remindAtKm => throw _privateConstructorUsedError;
   DateTime? get remindAtDate => throw _privateConstructorUsedError;
   bool get isDismissed => throw _privateConstructorUsedError;
+  int? get notificationId => throw _privateConstructorUsedError;
 
   /// Create a copy of Reminder
   /// with the given fields replaced by the non-null parameter values.
@@ -41,7 +42,8 @@ abstract class $ReminderCopyWith<$Res> {
       int maintenanceTypeId,
       int? remindAtKm,
       DateTime? remindAtDate,
-      bool isDismissed});
+      bool isDismissed,
+      int? notificationId});
 }
 
 /// @nodoc
@@ -65,6 +67,7 @@ class _$ReminderCopyWithImpl<$Res, $Val extends Reminder>
     Object? remindAtKm = freezed,
     Object? remindAtDate = freezed,
     Object? isDismissed = null,
+    Object? notificationId = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -91,6 +94,10 @@ class _$ReminderCopyWithImpl<$Res, $Val extends Reminder>
           ? _value.isDismissed
           : isDismissed // ignore: cast_nullable_to_non_nullable
               as bool,
+      notificationId: freezed == notificationId
+          ? _value.notificationId
+          : notificationId // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 }
@@ -109,7 +116,8 @@ abstract class _$$ReminderImplCopyWith<$Res>
       int maintenanceTypeId,
       int? remindAtKm,
       DateTime? remindAtDate,
-      bool isDismissed});
+      bool isDismissed,
+      int? notificationId});
 }
 
 /// @nodoc
@@ -131,6 +139,7 @@ class __$$ReminderImplCopyWithImpl<$Res>
     Object? remindAtKm = freezed,
     Object? remindAtDate = freezed,
     Object? isDismissed = null,
+    Object? notificationId = freezed,
   }) {
     return _then(_$ReminderImpl(
       id: null == id
@@ -157,6 +166,10 @@ class __$$ReminderImplCopyWithImpl<$Res>
           ? _value.isDismissed
           : isDismissed // ignore: cast_nullable_to_non_nullable
               as bool,
+      notificationId: freezed == notificationId
+          ? _value.notificationId
+          : notificationId // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -170,7 +183,8 @@ class _$ReminderImpl implements _Reminder {
       required this.maintenanceTypeId,
       this.remindAtKm,
       this.remindAtDate,
-      required this.isDismissed});
+      required this.isDismissed,
+      this.notificationId});
 
   @override
   final int id;
@@ -184,10 +198,12 @@ class _$ReminderImpl implements _Reminder {
   final DateTime? remindAtDate;
   @override
   final bool isDismissed;
+  @override
+  final int? notificationId;
 
   @override
   String toString() {
-    return 'Reminder(id: $id, vehicleId: $vehicleId, maintenanceTypeId: $maintenanceTypeId, remindAtKm: $remindAtKm, remindAtDate: $remindAtDate, isDismissed: $isDismissed)';
+    return 'Reminder(id: $id, vehicleId: $vehicleId, maintenanceTypeId: $maintenanceTypeId, remindAtKm: $remindAtKm, remindAtDate: $remindAtDate, isDismissed: $isDismissed, notificationId: $notificationId)';
   }
 
   @override
@@ -205,12 +221,14 @@ class _$ReminderImpl implements _Reminder {
             (identical(other.remindAtDate, remindAtDate) ||
                 other.remindAtDate == remindAtDate) &&
             (identical(other.isDismissed, isDismissed) ||
-                other.isDismissed == isDismissed));
+                other.isDismissed == isDismissed) &&
+            (identical(other.notificationId, notificationId) ||
+                other.notificationId == notificationId));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, id, vehicleId, maintenanceTypeId,
-      remindAtKm, remindAtDate, isDismissed);
+      remindAtKm, remindAtDate, isDismissed, notificationId);
 
   /// Create a copy of Reminder
   /// with the given fields replaced by the non-null parameter values.
@@ -228,7 +246,8 @@ abstract class _Reminder implements Reminder {
       required final int maintenanceTypeId,
       final int? remindAtKm,
       final DateTime? remindAtDate,
-      required final bool isDismissed}) = _$ReminderImpl;
+      required final bool isDismissed,
+      final int? notificationId}) = _$ReminderImpl;
 
   @override
   int get id;
@@ -242,6 +261,8 @@ abstract class _Reminder implements Reminder {
   DateTime? get remindAtDate;
   @override
   bool get isDismissed;
+  @override
+  int? get notificationId;
 
   /// Create a copy of Reminder
   /// with the given fields replaced by the non-null parameter values.
